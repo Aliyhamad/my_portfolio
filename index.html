@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIY HAMAD - IT Application and Management Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #198754;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        /* Gradient background */
+        .gradient-bg {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+        
+        .navbar.scrolled {
+            padding: 5px 0;
+            background: rgba(26, 26, 46, 0.95) !important;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(to right, rgba(78, 84, 200, 0.8), rgba(143, 148, 251, 0.8)), url('ikulu.jpg') no-repeat center center/cover;
+            color: white;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .skill-item {
+            margin-bottom: 20px;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 95%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+        
+        .chat-btn i {
+            font-size: 24px;
+        }
+        
+        .chat-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: #e9ecef;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            padding: 10px 15px;
+            margin-right: 10px;
+        }
+        
+        .chat-input button {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .chat-container {
+                width: 300px;
+                height: 400px;
+                right: 15px;
+                bottom: 80px;
+            }
+            
+            .chat-btn {
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+        /* Styling for skill cards */
+.card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    background-color: var(--light); /* Using the light variable for a clean look */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+    padding: 2.5rem; /* Increased padding for better spacing */
+}
+
+.card-body .fas, .card-body .fab {
+    /* Main icon for each card */
+    color: var(--primary); /* Using primary color for the main icon */
+    margin-bottom: 1.5rem;
+}
+
+.card-title {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1.5rem;
+}
+
+.list-unstyled {
+    padding-left: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.list-unstyled li {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.list-unstyled li i {
+    font-size: 1.2rem;
+    margin-right: 10px;
+    width: 20px; /* Ensures icon alignment */
+    text-align: center;
+}
+
+/* Custom colors for specific skill icons */
+.fa-html5 { color: #e34c26; } /* Orange-red for HTML5 */
+.fa-css3-alt { color: #264de4; } /* Blue for CSS3 */
+.fa-js { color: #f7df1e; } /* Yellow for JavaScript */
+.fa-react { color: #61dafb; } /* Light blue for React */
+.fa-angular { color: #dd1b16; } /* Red for Angular */
+.fa-java { color: #007396; } /* Blue for Java */
+.fa-python { color: #306998; } /* Dark blue for Python */
+.fa-node-js { color: #68a063; } /* Green for Node.js */
+.fa-php { color: #787cb5; } /* Purple for PHP */
+.fa-leaf { color: #68a063; } /* Green for Spring Boot (custom choice) */
+.fa-database { color: #4b8b54; } /* Green-ish for databases */
+.fa-mobile-alt { color: #4a4a4a; } /* Dark grey for mobile */
+.fa-git-alt { color: #f05033; } /* Red for Git */
+.fa-docker { color: #2496ed; } /* Blue for Docker */
+.fa-aws { color: #ff9900; } /* Orange for AWS */
+
+
+
+
+.card {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    background-color: var(--light);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.list-unstyled li {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.list-unstyled li i {
+    font-size: 1.2rem;
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Ensure the main colors are defined */
+:root {
+    --primary: #4e54c8;
+    --secondary: #8f94fb;
+    --dark: #1a1a2e;
+    --success: #f8f9fa;
+    --success: #198754;
+    --success: #0dcaf0;
+    --success: #dc3545;
+}
+</style>
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top gradient-bg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">ALI HAMAD RASHID</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Hello, I'm <span class="text-warning">ALI HAMAD RASHID</span></h1>
+                    <h2 class="mb-4">IT Application and Management Graduate</h2>
+                    <p class="lead mb-4">Recent graduate from State University of Zanzibar with expertise in developing and managing IT solutions that drive business success.</p>
+                    <a href="#contact" class="btn btn-light btn-lg px-4 me-2">Contact Me</a>
+                    <a href="#projects" class="btn btn-outline-light btn-lg px-4">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">About Me</h2>
+                    <p class="lead">I recently graduated with a Bachelor degree in IT Application and Management from the State University of Zanzibar.</p>
+                    <p>My academic journey has equipped me with a strong foundation in IT systems management, software development, Mobile Application development, and business process optimization. I'm passionate about creating technology solutions that address real-world challenges.</p>
+                    <p>During my studies, I developed expertise in designing, implementing, and managing IT applications that align with organizational goals and enhance operational efficiency.</p>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-primary me-2">Hire Me</a>
+                        <a href="#" class="btn btn-outline-primary">Download CV</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="card border-0 shadow">
+                        <img src="aliy_hamad.jpg" alt="Professional portrait of an IT graduate in a modern office setting" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">IT Application & Management Specialist</h5>
+                            <p class="card-text">Skilled in developing and managing technology solutions that drive business growth and efficiency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--Educational Background-->
+    <section id="education" class="section-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="fw-bold">My Personal & Educational Background</h2>
+                <p class="lead">Here is a brief history of my life and educational journey.</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card p-4 shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h4 class="card-title fw-bold">Personal Information</h4>
+                            <p class="card-text">
+                                I was born in Shumba Mjini, located in Micheweni District, North Pemba.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="card-title fw-bold">Educational Journey</h4>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-school text-primary me-2"></i> 
+                                    <strong>Primary Education:</strong>&nbsp; Karume Primary School
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-graduation-cap text-success me-2"></i> 
+                                    <strong>Secondary Education:</strong> &nbsp;Micheweni Secondary School
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-book-open text-info me-2"></i> 
+                                    <strong>Advanced Level:</strong>&nbsp; Pemba Islamic College
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-university text-danger me-2"></i> 
+                                    <strong>Bachelor's Degree:</strong> &nbsp;State University Of Zanzibar (SUZA)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="fw-bold">Technical Skills</h2>
+                <p class="lead">I've developed a diverse skill set through my academic program and personal projects.</p>
+            </div>
+        </div>
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4 h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-code fa-3x mb-3 text-primary"></i>
+                        <h4 class="card-title fw-bold mb-3">Programming Languages</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-java text-danger"></i> Java</li>
+                            <li><i class="fab fa-python text-info"></i> Python</li>
+                            <li><i class="fab fa-js text-warning"></i> JavaScript</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4 h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-desktop fa-3x mb-3 text-success"></i>
+                        <h4 class="card-title fw-bold mb-3">Web / Frontend</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-html5 text-orange"></i> HTML</li>
+                            <li><i class="fab fa-css3-alt text-primary"></i> CSS</li>
+                            <li><i class="fab fa-react text-info"></i> React</li>
+                            <li><i class="fab fa-angular text-danger"></i> Angular</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4 h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-server fa-3x mb-3 text-secondary"></i>
+                        <h4 class="card-title fw-bold mb-3">Backend</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-leaf text-success"></i> Spring Boot</li>
+                            <li><i class="fab fa-node-js text-success"></i> Node.js</li>
+                            <li><i class="fab fa-php text-purple"></i> PHP</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4 h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-database fa-3x mb-3 text-info"></i>
+                        <h4 class="card-title fw-bold mb-3">Databases</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-server text-secondary"></i> MySQL</li>
+                            <li><i class="fas fa-server text-secondary"></i> PostgreSQL</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4 h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-mobile-alt fa-3x mb-3 text-dark"></i>
+                        <h4 class="card-title fw-bold mb-3">Mobile Development</h4>
+                        <ul class="list-unstyled">
+                          
+                            <li><i class="fab fa-react"></i> React Native</li>
+                            <li><i class="fas fa-gem text-primary"></i> Flutter</li>
+                        </ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4 h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="fas fa-toolbox fa-3x mb-3 text-secondary"></i>
+                        <h4 class="card-title fw-bold mb-3">Tools / Others</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-git-alt text-danger"></i> Git</li>
+                            <li><i class="fab fa-docker text-primary"></i> Docker</li>
+                            <li><i class="fab fa-aws text-orange"></i> AWS</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="fw-bold">My Projects</h2>
+                    <p class="lead">Here are some of the projects I've worked on during my studies</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card project-card h-80 border-0 shadow">
+                        <img src="picture.jpg" alt="Inventory management system dashboard with analytics and tracking features" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">Entrepreneurs' Association</h5>
+                            <p class="card-text">A web-based application for registering Entrepreneurs and tracking inventory levels, orders, and sales with real-time reporting.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">Spring boot</span>
+                                <span class="badge bg-primary me-1">MySQL</span>
+                                 <span class="badge bg-primary">React</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card h-80 border-0 shadow">
+                        <img src="order.jpg" alt="E-commerce platform with product listings and shopping cart functionality" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">E-Commerce Platform</h5>
+                            <p class="card-text">A full-featured online store with product catalog, shopping cart, and payment integration.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">React</span>
+                                <span class="badge bg-primary me-1">Node.js</span>
+                                <span class="badge bg-primary">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card h-80 border-0 shadow">
+                        <img src="doctor.jpg" alt="Student information system with database management and user profiles" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">Doctor Appointment System</h5>
+                            <p class="card-text">A comprehensive system for making appointment with doctor and managing patients records, medical reports, and other health services.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">Angular</span>
+                                <span class="badge bg-primary me-1">Spring Boot</span>
+                                <span class="badge bg-primary">PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="fw-bold">Get In Touch</h2>
+                    <p class="lead">I'm available for freelance work and job opportunities</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="card border-0 shadow text-center py-4">
+                        <div class="card-body">
+                            <i class="bi bi-geo-alt-fill text-primary mb-3" style="font-size: 2rem;"></i>
+                            <h5>Location</h5>
+                            <p class="mb-0">Zanzibar, Tanzania</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="card border-0 shadow text-center py-4">
+                        <div class="card-body">
+                            <i class="bi bi-envelope-fill text-primary mb-3" style="font-size: 2rem;"></i>
+                            <h5>Email</h5>
+                            <p class="mb-0">babualihrtz@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow text-center py-4">
+                        <div class="card-body">
+                            <i class="bi bi-phone-fill text-primary mb-3" style="font-size: 2rem;"></i>
+                            <h5>Phone</h5>
+                            <p class="mb-0">+255 778 753 638</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>ALI HAMAD RASHID</h4>
+                    <p>IT Application and Management Specialist</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                <a href="https://www.facebook.com/aliyhrtz" class="social-icon" target="_blank"><i class="bi bi-facebook"></i></a>
+                <a href="https://twitter.com/aliyhrtz" class="social-icon" target="_blank"><i class="bi bi-twitter"></i></a>
+                <a href="https://wa.me/255622323069" class="social-icon" target="_blank"><i class="bi bi-whatsapp"></i></a>
+                <a href="https://t.me/aliyhamad" class="social-icon" target="_blank"> <i class="bi bi-telegram"></i></a>             <a href="https://instagram.com/aliyhr_tz" class="social-icon" target="_blank"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">© 2025 aliyhr_tz. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Button -->
+    <div class="chat-btn" id="chatBtn">
+        <i class="bi bi-chat-dots-fill"></i>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <span>Ask me about Aliy Hamad skills and experience</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! I'm your assistant. Ask me anything about Aliy Hamad skills, education, or projects!
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your question here...">
+            <button class="btn btn-primary" id="sendBtn"><i class="bi bi-send"></i></button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Chat functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatBtn = document.getElementById('chatBtn');
+            const chatContainer = document.getElementById('chatContainer');
+            const userInput = document.getElementById('userInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Toggle chat window
+            chatBtn.addEventListener('click', function() {
+                if (chatContainer.style.display === 'flex') {
+                    chatContainer.style.display = 'none';
+                } else {
+                    chatContainer.style.display = 'flex';
+                    userInput.focus();
+                }
+            });
+            
+            // Send message function
+            function sendMessage() {
+                const message = userInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                // Process and generate bot response
+                setTimeout(() => {
+                    const response = generateResponse(message);
+                    addMessage(response, 'bot');
+                }, 500);
+            }
+            
+            // Send message on button click
+            sendBtn.addEventListener('click', sendMessage);
+            
+            // Send message on Enter key
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Add message to chat
+            function addMessage(text, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(type + '-message');
+                messageDiv.textContent = text;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Generate bot response based on user input
+            function generateResponse(input) {
+                input = input.toLowerCase();
+                
+                // Define responses based on keywords
+                if (input.includes('hello') || input.includes('hi') || input.includes('how are you') || input.includes('hey')) {
+                    return "Hello! How can I help you learn more about Aliy's education, background, skills and experience?";
+                }
+                 if (input.includes('background') || input.includes('history')|| input.includes('who is aliy')) {
+                    return "Aliy was born in Shumba Mjini, Micheweni, Kaskazini Pemba. He attended Karume Primary School, Micheweni Secondary School, and Pemba Islamic College for his advanced-level studies. He graduated from the State University of Zanzibar (SUZA) with a Bachelor's Degree in IT Application and Management. He is proficient in web and mobile application development, Database design and Management, IT project management, Network and System Sdministration, System Analysis and Design, and other IT services.";
+                }
+                
+                if (input.includes('education') || input.includes('degree') || input.includes('study') || input.includes('graduate')) {
+                    return "Aliy graduated with a degree in IT Application and Management from the State University of Zanzibar (SUZA). His studies focused on developing and managing IT solutions that align with business objectives.";
+                }
+                
+                if (input.includes('skill') || input.includes('what can you do') || input.includes('expert')) {
+                    return "Aliy's skills include web development, mobile application development, database management, IT project management, system analysis and design, business process management, and system and network administration. He is also proficient in various programming languages, tools, and other IT solutions.";
+                }
+                
+                if (input.includes('project') || input.includes('work') || input.includes('portfolio')) {
+                    return "Aliy has worked on several projects, including an Entrepreneur Association Management System and a Doctor Appointment Management System. These projects involved technologies like PHP, JavaScript, Java, and various databases.";
+                }
+                
+                if (input.includes('experience') || input.includes('job') || input.includes('work experience')) {
+                    return "As a recent graduate, Aliy has gained practical experience through academic projects and internships. He is eager to apply his knowledge in a professional setting and continue developing his skills.";
+                }
+                
+                if (input.includes('contact') || input.includes('email') || input.includes('phone') || input.includes('hire')) {
+                    return "You can contact Aliy via email at babualihrtz@gmail.com, by phone at +255 778 753 638, or on WhatsApp at +255 622 323 069. He is available for freelance projects and job opportunities.";
+                }
+                
+                if (input.includes('name') || input.includes('who are you')) {
+                    return "I'm Aliy's virtual assistant. I can answer questions about his background, education, skills, and projects.";
+                }
+              
+                if (input.includes('born') || input.includes('grew up') || input.includes('where are you from') || input.includes('origin')) {
+                    return "Aliy was born and grew up in Shumba Mjini, Micheweni District, North Pemba.";
+                }
+
+                if (input.includes('primary') || input.includes('school') || input.includes('advanced level') || input.includes('where did you study')) {
+                    return "My educational journey started at Karume Primary School, was followed by Micheweni Secondary School, and my Advanced Level studies were at Pemba Islamic College.";
+                }
+                    if (input.includes('suza')) {
+                    return "At the State University of Zanzibar (SUZA), Aliy pursued a Bachelor's Degree in IT Application and Management.";
+                }
+                
+                // Default response for unrecognized queries
+                return "I'm not sure how to answer that. Please ask me about Aliy's education, skills, projects, or work experience.";
+            }
+        });
+    </script>
+</body>
+</html>
